@@ -37,7 +37,7 @@ create index if not exists bail_bond_contacts_status_idx
 -- ------------------------------------------------------------
 -- ROW LEVEL SECURITY (RLS)
 -- Public website: INSERT only (anon)
--- Admin dashboard: any logged-in Supabase Auth user gets full access
+-- Admin dashboard: assigned Bail Bond admins gets full access
 -- ------------------------------------------------------------
 alter table public.bail_bond_contacts enable row level security;
 
@@ -51,13 +51,13 @@ drop policy if exists "admin_all_bail_bond_contacts" on public.bail_bond_contact
 create policy "admin_all_bail_bond_contacts"
   on public.bail_bond_contacts for all
   to authenticated
-  using (true)
-  with check (true);
+  using ((auth.jwt() -> 'app_metadata' ->> 'bail_bond_role') in ('admin', 'super_admin'))
+  with check ((auth.jwt() -> 'app_metadata' ->> 'bail_bond_role') in ('admin', 'super_admin'));
 
 -- ------------------------------------------------------------
 -- OPTIONAL: dashboard stats (total + last 7 days)
 -- ------------------------------------------------------------
-create or replace view public.bail_bond_stats as
+create or replace view public.bail_bond_stats with (security_invoker = true) as
 select
   (select count(*) from public.bail_bond_contacts) as contacts_total,
   (select count(*) from public.bail_bond_contacts where status = 'new') as contacts_new,

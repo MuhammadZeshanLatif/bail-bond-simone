@@ -62,22 +62,22 @@ create trigger bail_bond_blog_posts_touch
 -- ------------------------------------------------------------
 -- ROW LEVEL SECURITY
 -- Public (anon): read only posts that are published AND due.
--- Admin (any logged-in Supabase Auth user, same as the contact dashboard): full access.
+-- Admin (assigned Bail Bond super admin): full access.
 -- ------------------------------------------------------------
 alter table public.bail_bond_blog_posts enable row level security;
 
 drop policy if exists "public_read_live_bail_bond_blog_posts" on public.bail_bond_blog_posts;
 create policy "public_read_live_bail_bond_blog_posts"
   on public.bail_bond_blog_posts for select
-  to anon
+  to anon, authenticated
   using (status = 'published' and published_at <= now());
 
 drop policy if exists "admin_all_bail_bond_blog_posts" on public.bail_bond_blog_posts;
 create policy "admin_all_bail_bond_blog_posts"
   on public.bail_bond_blog_posts for all
   to authenticated
-  using (true)
-  with check (true);
+  using ((auth.jwt() -> 'app_metadata' ->> 'bail_bond_role') = 'super_admin')
+  with check ((auth.jwt() -> 'app_metadata' ->> 'bail_bond_role') = 'super_admin');
 
 -- ------------------------------------------------------------
 -- IMAGE BUCKET (public read, admin upload)
@@ -96,16 +96,16 @@ drop policy if exists "admin_write_bail_bond_blog_images" on storage.objects;
 create policy "admin_write_bail_bond_blog_images"
   on storage.objects for insert
   to authenticated
-  with check (bucket_id = 'bail-bond-blog-images');
+  with check (bucket_id = 'bail-bond-blog-images' and (auth.jwt() -> 'app_metadata' ->> 'bail_bond_role') = 'super_admin');
 
 drop policy if exists "admin_update_bail_bond_blog_images" on storage.objects;
 create policy "admin_update_bail_bond_blog_images"
   on storage.objects for update
   to authenticated
-  using (bucket_id = 'bail-bond-blog-images');
+  using (bucket_id = 'bail-bond-blog-images' and (auth.jwt() -> 'app_metadata' ->> 'bail_bond_role') = 'super_admin');
 
 drop policy if exists "admin_delete_bail_bond_blog_images" on storage.objects;
 create policy "admin_delete_bail_bond_blog_images"
   on storage.objects for delete
   to authenticated
-  using (bucket_id = 'bail-bond-blog-images');
+  using (bucket_id = 'bail-bond-blog-images' and (auth.jwt() -> 'app_metadata' ->> 'bail_bond_role') = 'super_admin');

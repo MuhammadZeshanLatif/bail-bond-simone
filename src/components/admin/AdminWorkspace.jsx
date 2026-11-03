@@ -27,12 +27,13 @@ export const ADMIN_SECTIONS = [
 
 const COLLAPSE_KEY = 'a2f-admin-sidebar-collapsed';
 
-export default function AdminWorkspace({ activeSection, onSectionChange, email, onSignOut, children }) {
+export default function AdminWorkspace({ superAdmin, activeSection, onSectionChange, email, onSignOut, children }) {
   const [collapsed, setCollapsed] = useState(() => {
     try { return localStorage.getItem(COLLAPSE_KEY) === 'true'; } catch { return false; }
   });
   const [mobileOpen, setMobileOpen] = useState(false);
   const headingRef = useRef(null);
+  const sections = superAdmin ? ADMIN_SECTIONS : ADMIN_SECTIONS.filter((item) => item.id === 'contacts');
   const section = ADMIN_SECTIONS.find((item) => item.id === activeSection) || ADMIN_SECTIONS[0];
 
   useEffect(() => {
@@ -62,9 +63,9 @@ export default function AdminWorkspace({ activeSection, onSectionChange, email, 
         </a>
         <button type="button" className="aw-mobile-close aw-icon-button" onClick={() => setMobileOpen(false)} aria-label="Close menu"><Icon d={ICONS.close} /></button>
         <nav className="aw-navigation" aria-label="Workspace sections">
-          {ADMIN_SECTIONS.map((item, index) => (
+          {sections.map((item, index) => (
             <div key={item.id}>
-              {(index === 0 || ADMIN_SECTIONS[index - 1].group !== item.group) && <span className="aw-nav-group">{item.group}</span>}
+              {(index === 0 || sections[index - 1].group !== item.group) && <span className="aw-nav-group">{item.group}</span>}
               <button
                 type="button"
                 className={`aw-nav-item${activeSection === item.id ? ' is-active' : ''}`}

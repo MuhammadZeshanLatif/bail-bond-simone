@@ -20,8 +20,15 @@ Ye `bail_bond_contacts` table + RLS policies + stats view banata hai. Water-now 
 
 Login **Supabase Auth** se hota hai. Do options:
 
-- **Existing user use karo** — water-now wala admin (`away2freedom302@gmail.com`) same project me hai, wahi `/admin` par login karega.
-- **Naya user banao** — Supabase Dashboard → **Authentication → Users → Add user** → email + password do (email confirm on rakhna). Wahi credentials `/admin` par kaam karenge.
+Run both updated Supabase schema files. Create or select an account in Authentication > Users. Assign each account a Bail Bond role in SQL Editor, then sign out and back in. Use super_admin for all sections or admin for contacts only.
+
+```sql
+update auth.users
+set raw_app_meta_data = coalesce(raw_app_meta_data, '{}'::jsonb)
+  || jsonb_build_object('bail_bond_role', 'super_admin')
+where lower(email) = lower('owner@example.com')
+returning email, raw_app_meta_data ->> 'bail_bond_role' as assigned_role;
+```
 
 ## 3. Environment variables
 

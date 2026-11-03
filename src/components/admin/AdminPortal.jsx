@@ -64,7 +64,9 @@ export default function AdminPortal() {
   const [formMode, setFormMode] = useState({ kind: 'closed' }); // 'closed' | 'add' | {kind:'edit', record}
   const [detail, setDetail] = useState(null);
   const [savedMessage, setSavedMessage] = useState('');
-  const [section, setSection] = useState(sectionFromPath);
+  const [superAdmin, setSuperAdmin] = useState(false);
+  const [requestedSection, setSection] = useState(sectionFromPath);
+  const section = superAdmin ? requestedSection : 'contacts';
   const [adminEmail, setAdminEmail] = useState('');
   const [blogPosts, setBlogPosts] = useState([]);
 
@@ -78,20 +80,28 @@ export default function AdminPortal() {
     } finally {
       setLoadingData(false);
     }
-    adminFetchPosts().then(setBlogPosts).catch(() => setBlogPosts([]));
+
   }, []);
 
-  useEffect(() => {
-    getAdminSession()
-      .then((session) => {
-        if (session) {
-          setAuthenticated(true);
-          setAdminEmail(session.user?.email || '');
-          loadData();
-        }
-      })
-      .finally(() => setCheckingSession(false));
+  const openSession = useCallback(async (session) => {
+    const role = session?.user?.app_metadata?.bail_bond_role;
+    if (!['admin', 'super_admin'].includes(role)) {
+      if (session) {
+        await adminSignOut();
+        setError('This account has no Bail Bond admin access.');
+      }
+      return;
+    }
+    setSuperAdmin(role === 'super_admin');
+    setAdminEmail(session.user.email);
+    setAuthenticated(true);
+    if (role === 'super_admin') adminFetchPosts().then(setBlogPosts).catch(() => setBlogPosts([]));
+    await loadData();
   }, [loadData]);
+
+  useEffect(() => {
+    getAdminSession().then(openSession).finally(() => setCheckingSession(false));
+  }, [openSession]);
 
   useEffect(() => {
     const onPop = () => setSection(sectionFromPath());
@@ -113,9 +123,7 @@ export default function AdminPortal() {
       setError(result.error || 'Incorrect email or password.');
       return;
     }
-    setAuthenticated(true);
-    getAdminSession().then((session) => setAdminEmail(session?.user?.email || email));
-    await loadData();
+    await openSession(await getAdminSession());
   }
 
   async function logout() {
@@ -237,7 +245,7 @@ export default function AdminPortal() {
   }
 
   return (
-    <AdminWorkspace activeSection={section} onSectionChange={changeSection} email={adminEmail} onSignOut={logout}>
+    <AdminWorkspace superAdmin={superAdmin} activeSection={section} onSectionChange={changeSection} email={adminEmail} onSignOut={logout}>
       {section === 'dashboard' && (
         <DashboardOverview
           contacts={contacts}

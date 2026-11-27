@@ -140,6 +140,7 @@ import { PAYMENT_PLANS_POST } from './blog/bail-bond-payment-plans-delaware-blog
 import { SURETY_BOND_JAIL_POST } from './blog/surety-bond-jail-delaware-blog';
 import { getMagazinePost } from './blog/magazine-registry';
 import { buildLegacyMagazinePost } from './blog/legacy-blog-utils';
+import { FACILITY_PAGES, FACILITY_PAGE_PATHS } from './pages/facilityContent';
 
 const SITE_URL = 'https://delawarebailbond.com';
 
@@ -328,6 +329,52 @@ const buildBreadcrumb = (items) => ({
 });
 
 // ============================================
+// SERVICES MEGA MENU DATA
+// ============================================
+const MEGA_MENU = [
+  {
+    title: 'Bail Bond Types',
+    icon: 'fa-scale-balanced',
+    links: [
+      { path: '/services/felony', label: 'Felony & Misdemeanor Bonds', note: 'Serious and lower-level charges' },
+      { path: '/services/misdemeanor', label: 'Misdemeanor Bonds', note: 'Help with lesser charges' },
+      { path: '/services/secured', label: 'Secured Bonds', note: 'When the court requires security' },
+      { path: '/services/surety', label: 'Surety Bail', note: 'A licensed agent posts the bond' },
+    ],
+  },
+  {
+    title: 'Fast & Easy Process',
+    icon: 'fa-bolt',
+    links: [
+      { path: '/services/fast-release', label: 'Fast Release Processing', note: 'Move quickly once bail is set' },
+      { path: '/services/payment', label: 'Flexible Payment Arrangements', note: 'Options that fit your situation' },
+      { path: '/services/e-paperwork', label: 'Electronic Paperwork', note: 'Sign from your phone' },
+    ],
+  },
+  {
+    title: 'Jails & 24-Hour Courts',
+    icon: 'fa-building-columns',
+    links: [
+      { path: '/howard-r-young-correctional-institution-bail-bonds', label: 'Howard R. Young (Gander Hill)', note: 'Wilmington, DE' },
+      { path: '/baylor-womens-correctional-institution-bail-bonds', label: "Baylor Women's Prison", note: 'New Castle, DE' },
+      { path: '/new-castle-county-police-jp-court-bail-bonds', label: 'NCC Police & JP Court 11', note: 'Court open 24/7, New Castle' },
+    ],
+  },
+  {
+    title: 'Service Areas',
+    icon: 'fa-location-dot',
+    links: [
+      { path: '/wilmington-de-bail-bonds', label: 'Wilmington, DE', note: 'Downtown and court area' },
+      { path: '/newark-de-bail-bonds', label: 'Newark, DE', note: 'Main Street and nearby' },
+      { path: '/new-castle-county-bail-bonds', label: 'New Castle County', note: 'County-wide bail help' },
+      { path: '/service-areas', label: 'All Service Areas', note: 'Including Kent County' },
+    ],
+  },
+];
+
+const MEGA_MENU_PATHS = MEGA_MENU.flatMap((col) => col.links.map((l) => l.path));
+
+// ============================================
 // NAVBAR COMPONENT
 // ============================================
 const Navbar = ({ currentPath, navigate }) => {
@@ -409,24 +456,54 @@ const Navbar = ({ currentPath, navigate }) => {
               <li className="nav-item">
                 <a href="/" onClick={(e) => handleNavClick(e, '/home')} className={`nav-link-custom nav-link ${isActive('/home') ? 'active' : ''}`}>Home</a>
               </li>
-              <li className="nav-item dropdown" ref={dropdownRef}>
-                <a href="#" className={`nav-link-custom nav-link ${currentPath.startsWith('/services') ? 'active' : ''} ${showServices ? 'dropdown-open' : ''}`}
-                  onClick={(e) => { e.preventDefault(); setShowServices(!showServices); }} role="button">
+              <li
+                className={`nav-item dropdown mega-nav-item ${showServices ? 'is-open' : ''}`}
+                ref={dropdownRef}
+                onMouseEnter={() => { if (window.matchMedia('(min-width: 992px)').matches) setShowServices(true); }}
+                onMouseLeave={() => { if (window.matchMedia('(min-width: 992px)').matches) setShowServices(false); }}
+              >
+                <a href="/services" className={`nav-link-custom nav-link ${currentPath.startsWith('/services') || MEGA_MENU_PATHS.includes(currentPath) ? 'active' : ''} ${showServices ? 'dropdown-open' : ''}`}
+                  onClick={(e) => { e.preventDefault(); setShowServices(!showServices); }} role="button" aria-expanded={showServices} aria-haspopup="true">
                   Services <i className={`fas fa-chevron-down dropdown-icon ${showServices ? 'rotate' : ''}`}></i>
                 </a>
                 {showServices && (
-                  <div className="dropdown-menu-custom position-absolute show">
-                    <a href="/services/felony" onClick={(e) => {handleNavClick(e, '/services/felony'); setShowServices(false);}} className="dropdown-item-custom d-block">Felony & Misdemeanor Bonds</a>
-                    <a href="/services/misdemeanor" onClick={(e) => {handleNavClick(e, '/services/misdemeanor'); setShowServices(false);}} className="dropdown-item-custom d-block">Misdemeanor Bonds</a>
-                    <a href="/services/secured" onClick={(e) => {handleNavClick(e, '/services/secured'); setShowServices(false);}} className="dropdown-item-custom d-block">Secured Bonds</a>
-                    <a href="/services/surety" onClick={(e) => {handleNavClick(e, '/services/surety'); setShowServices(false);}} className="dropdown-item-custom d-block">Surety Bail</a>
-                    <a href="/services/fast-release" onClick={(e) => {handleNavClick(e, '/services/fast-release'); setShowServices(false);}} className="dropdown-item-custom d-block">Fast Release Processing</a>
-                    <a href="/services/payment" onClick={(e) => {handleNavClick(e, '/services/payment'); setShowServices(false);}} className="dropdown-item-custom d-block">Flexible Payment Arrangements</a>
-                    <a href="/services/e-paperwork" onClick={(e) => {handleNavClick(e, '/services/e-paperwork'); setShowServices(false);}} className="dropdown-item-custom d-block">Electronic Paperwork</a>
-                    <div className="dropdown-group-label">Jails & 24-Hour Courts</div>
-                    <a href="/howard-r-young-correctional-institution-bail-bonds" onClick={(e) => {handleNavClick(e, '/howard-r-young-correctional-institution-bail-bonds'); setShowServices(false);}} className="dropdown-item-custom d-block">Howard R. Young (Gander Hill)</a>
-                    <a href="/baylor-womens-correctional-institution-bail-bonds" onClick={(e) => {handleNavClick(e, '/baylor-womens-correctional-institution-bail-bonds'); setShowServices(false);}} className="dropdown-item-custom d-block">Baylor Women's Prison</a>
-                    <a href="/new-castle-county-police-jp-court-bail-bonds" onClick={(e) => {handleNavClick(e, '/new-castle-county-police-jp-court-bail-bonds'); setShowServices(false);}} className="dropdown-item-custom d-block">NCC Police & JP Court 11</a>
+                  <div className="mega-menu" role="menu">
+                    <div className="mega-menu-grid">
+                      {MEGA_MENU.map((col) => (
+                        <div className="mega-col" key={col.title}>
+                          <div className="mega-col-head">
+                            <span className="mega-col-icon"><i className={`fas ${col.icon}`}></i></span>
+                            <span>{col.title}</span>
+                          </div>
+                          <ul>
+                            {col.links.map((l) => (
+                              <li key={l.path}>
+                                <a
+                                  href={l.path}
+                                  onClick={(e) => { handleNavClick(e, l.path); setShowServices(false); }}
+                                  className={`mega-link ${currentPath === l.path ? 'is-current' : ''}`}
+                                  role="menuitem"
+                                >
+                                  <span className="mega-link-title">{l.label}</span>
+                                  {l.note && <span className="mega-link-note">{l.note}</span>}
+                                </a>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      ))}
+                      <div className="mega-cta">
+                        <span className="mega-cta-kicker">Someone arrested?</span>
+                        <p className="mega-cta-title">Talk to a bail agent now, 24/7</p>
+                        <a href="tel:+13026001886" className="mega-cta-btn">
+                          <i className="fas fa-phone-alt me-2"></i>(302) 600-1886
+                        </a>
+                        <a href="tel:+17024478550" className="mega-cta-alt">or call (702) 447-8550</a>
+                        <a href="/services" onClick={(e) => { handleNavClick(e, '/services'); setShowServices(false); }} className="mega-cta-all">
+                          View all services <i className="fas fa-arrow-right ms-1"></i>
+                        </a>
+                      </div>
+                    </div>
                   </div>
                 )}
               </li>
@@ -5507,220 +5584,6 @@ const URGENT_PHONE_TEL = 'tel:+13026001886';
 const SECOND_PHONE_DISPLAY = '(702) 447-8550';
 const SECOND_PHONE_TEL = 'tel:+17024478550';
 
-const FACILITY_PAGES = {
-  '/howard-r-young-correctional-institution-bail-bonds': {
-    shortName: 'Howard R. Young',
-    seoTitle: 'Howard R. Young Bail Bonds | Gander Hill Prison Bail 24/7',
-    seoDescription: 'Loved one held at Howard R. Young Correctional Institution (Gander Hill) in Wilmington, DE? Call (302) 600-1886 for 24/7 bail bond help from A Way to Freedom Bail Bonds.',
-    keywords: 'Howard R Young Correctional Institution bail bonds, Gander Hill prison bail, HRYCI bail bonds, Wilmington DE jail bail bonds, bail bondsman near Gander Hill, Howard Young prison bail Delaware',
-    eyebrow: 'Howard R. Young Correctional Institution',
-    h1: 'Bail Bonds for Howard R. Young Correctional Institution (Gander Hill)',
-    lead: 'If someone you love is being held at Howard R. Young Correctional Institution in Wilmington, you do not have to figure out the bail process alone. Call A Way to Freedom Bail Bonds any time, day or night, and we will help you confirm the bail, understand the bond type, and start the paperwork.',
-    badges: [
-      { icon: 'fa-map-marker-alt', text: '1301 E 12th St, Wilmington' },
-      { icon: 'fa-clock', text: 'Calls Answered 24/7' },
-      { icon: 'fa-user-shield', text: 'Confidential Help' },
-    ],
-    urgentHeadline: 'Someone just booked into Gander Hill?',
-    urgentText: 'The sooner we know the name and bail amount, the sooner we can start. Call now, even at 3 a.m.',
-    aboutTitle: 'About Howard R. Young Correctional Institution',
-    about: [
-      'Howard R. Young Correctional Institution (HRYCI) is a Level 5 Delaware Department of Correction facility in the northeast section of Wilmington. Many people still call it Gander Hill Prison, after the neighborhood where it sits.',
-      'According to the Delaware DOC, HRYCI processes roughly 60% of all admissions into the Delaware correctional system and houses the majority of the state\'s detainee population. Detainees are people who are awaiting trial or sentencing, or who have not been able to make bail yet.',
-      'That means if someone was arrested in Wilmington or elsewhere in New Castle County and could not post bail right away, there is a good chance they were sent to HRYCI. This is exactly where a bail bond can help get them home while the case moves forward.',
-    ],
-    facts: [
-      { label: 'Facility', value: 'Howard R. Young Correctional Institution (HRYCI)' },
-      { label: 'Also known as', value: 'Gander Hill Prison' },
-      { label: 'Address', value: '1301 E 12th St, Wilmington, DE' },
-      { label: 'Operated by', value: 'Delaware Department of Correction' },
-      { label: 'Security level', value: 'Level 5' },
-    ],
-    steps: [
-      { icon: 'fa-id-card', title: 'Get the Basics', text: 'Full legal name, date of birth, and an SBI number if you have it. You can also check the Delaware DOC inmate locator.' },
-      { icon: 'fa-gavel', title: 'Find the Bail Set', text: 'Bail in Delaware is usually set by the Justice of the Peace Court after arrest. Ask what amount and what bail type was ordered.' },
-      { icon: 'fa-phone-volume', title: 'Call Us', text: 'Call (302) 600-1886 with what you know. We help you check the rest and explain the cost before anything is signed.' },
-      { icon: 'fa-door-open', title: 'Release Processing', text: 'Once the bond is posted, HRYCI completes its own release processing. Timing depends on the facility, not on us.' },
-    ],
-    faqs: [
-      {
-        question: 'Can you post a bail bond for someone at Howard R. Young Correctional Institution?',
-        answer: 'Yes. A Way to Freedom Bail Bonds helps families with bail bonds for people held at Howard R. Young Correctional Institution (Gander Hill) in Wilmington, Delaware. Call (302) 600-1886 any time to get started.',
-      },
-      {
-        question: 'Is Gander Hill the same as Howard R. Young Correctional Institution?',
-        answer: 'Yes. Howard R. Young Correctional Institution is commonly called Gander Hill Prison because of the Wilmington neighborhood where it is located.',
-      },
-      {
-        question: 'How long does release from Howard R. Young take after bail is posted?',
-        answer: 'It varies. After the bond is posted, the facility handles its own release processing, and timing can change with shift changes, paperwork, holds from other cases, and how busy the facility is. We keep you updated on what we know.',
-      },
-      {
-        question: 'What information do I need to bail someone out of HRYCI?',
-        answer: 'Have the person\'s full name and date of birth ready. The bail amount, bail type, charges, and SBI number help too, but if you do not have them yet, call and we will help you find out what you need.',
-      },
-    ],
-    related: [
-      { path: '/baylor-womens-correctional-institution-bail-bonds', label: 'Baylor Women\'s Correctional Institution bail bonds' },
-      { path: '/new-castle-county-police-jp-court-bail-bonds', label: 'New Castle County Police & 24-hour JP Court 11 bail' },
-      { path: '/wilmington-de-bail-bonds', label: 'Wilmington DE bail bonds' },
-      { path: '/new-castle-county-bail-bonds', label: 'New Castle County bail bonds' },
-    ],
-    areaServed: [
-      { '@type': 'City', name: 'Wilmington, Delaware' },
-      { '@type': 'AdministrativeArea', name: 'New Castle County, Delaware' },
-    ],
-    place: {
-      '@type': 'GovernmentBuilding',
-      name: 'Howard R. Young Correctional Institution',
-      address: { '@type': 'PostalAddress', streetAddress: '1301 E 12th St', addressLocality: 'Wilmington', addressRegion: 'DE', addressCountry: 'US' },
-    },
-  },
-
-  '/baylor-womens-correctional-institution-bail-bonds': {
-    shortName: 'Baylor Women\'s',
-    seoTitle: 'Baylor Women\'s Prison Bail Bonds | New Castle DE 24/7',
-    seoDescription: 'Need to bail someone out of Delores J. Baylor Women\'s Correctional Institution in New Castle, DE? Call (302) 600-1886 for 24/7 confidential bail bond help.',
-    keywords: 'Baylor Womens Correctional Institution bail bonds, Delores J Baylor women\'s prison bail, Baylor women\'s prison Delaware, BWCI bail bonds, women\'s jail bail New Castle DE, bail bondsman New Castle Delaware',
-    eyebrow: 'Delores J. Baylor Women\'s Correctional Institution',
-    h1: 'Bail Bonds for Baylor Women\'s Correctional Institution',
-    lead: 'When a mother, daughter, sister, or friend is being held at the Delores J. Baylor Women\'s Correctional Institution in New Castle, every hour matters. A Way to Freedom Bail Bonds offers calm, confidential, judgment-free help around the clock.',
-    badges: [
-      { icon: 'fa-map-marker-alt', text: '660 Baylor Blvd, New Castle' },
-      { icon: 'fa-clock', text: 'Calls Answered 24/7' },
-      { icon: 'fa-heart', text: 'Judgment-Free Help' },
-    ],
-    urgentHeadline: 'A woman you love is being held at Baylor?',
-    urgentText: 'Children, work, and home cannot wait. Call now and we will walk you through the bail process step by step.',
-    aboutTitle: 'About Baylor Women\'s Correctional Institution',
-    about: [
-      'The Delores J. Baylor Women\'s Correctional Institution (BWCI) is the only women\'s prison in Delaware. It is run by the Delaware Department of Correction and opened on December 29, 1991, at 660 Baylor Boulevard in New Castle.',
-      'Because it is the state\'s only women\'s facility, women from across Delaware may be held at Baylor, including women who are waiting on a court date and have not posted bail yet.',
-      'Families often feel extra pressure in these situations, especially when children or caregiving are involved. Our job is to make the bail bond side clear and fast so you can focus on your family.',
-    ],
-    facts: [
-      { label: 'Facility', value: 'Delores J. Baylor Women\'s Correctional Institution (BWCI)' },
-      { label: 'Address', value: '660 Baylor Blvd, New Castle, DE 19720' },
-      { label: 'Operated by', value: 'Delaware Department of Correction' },
-      { label: 'Opened', value: 'December 29, 1991' },
-      { label: 'Note', value: 'The only women\'s prison in Delaware' },
-    ],
-    steps: [
-      { icon: 'fa-id-card', title: 'Confirm Where She Is', text: 'Have her full legal name and date of birth. The Delaware DOC inmate locator can help confirm she is at Baylor.' },
-      { icon: 'fa-gavel', title: 'Check the Bail', text: 'Find out the bail amount and type set by the court: unsecured, secured, or cash-only. We can help you read it.' },
-      { icon: 'fa-phone-volume', title: 'Call Us', text: 'Call (302) 600-1886. We explain the cost, the co-signer role, and the paperwork in plain language.' },
-      { icon: 'fa-door-open', title: 'Release Processing', text: 'After the bond is posted, Baylor completes its own release steps. We stay in touch with you through the process.' },
-    ],
-    faqs: [
-      {
-        question: 'Can you post bail for someone at Baylor Women\'s Correctional Institution?',
-        answer: 'Yes. A Way to Freedom Bail Bonds helps families post bail bonds for women held at the Delores J. Baylor Women\'s Correctional Institution in New Castle, Delaware. Call (302) 600-1886, 24/7.',
-      },
-      {
-        question: 'Where is Baylor Women\'s prison located?',
-        answer: 'Baylor Women\'s Correctional Institution is located at 660 Baylor Boulevard, New Castle, DE 19720.',
-      },
-      {
-        question: 'Is Baylor the only women\'s prison in Delaware?',
-        answer: 'Yes. According to the Delaware Department of Correction, Baylor Women\'s Correctional Institution is the only women\'s prison in the state.',
-      },
-      {
-        question: 'Will our call be kept private?',
-        answer: 'Yes. We treat every call as confidential and only use your information to help with the bail bond.',
-      },
-    ],
-    related: [
-      { path: '/howard-r-young-correctional-institution-bail-bonds', label: 'Howard R. Young (Gander Hill) bail bonds' },
-      { path: '/new-castle-county-police-jp-court-bail-bonds', label: 'New Castle County Police & 24-hour JP Court 11 bail' },
-      { path: '/new-castle-county-bail-bonds', label: 'New Castle County bail bonds' },
-      { path: '/services/payment', label: 'Flexible bail bond payment arrangements' },
-    ],
-    areaServed: [
-      { '@type': 'City', name: 'New Castle, Delaware' },
-      { '@type': 'State', name: 'Delaware' },
-    ],
-    place: {
-      '@type': 'GovernmentBuilding',
-      name: 'Delores J. Baylor Women\'s Correctional Institution',
-      address: { '@type': 'PostalAddress', streetAddress: '660 Baylor Blvd', addressLocality: 'New Castle', addressRegion: 'DE', postalCode: '19720', addressCountry: 'US' },
-    },
-  },
-
-  '/new-castle-county-police-jp-court-bail-bonds': {
-    shortName: 'NCC Police & JP Court',
-    seoTitle: 'New Castle County Police & 24 Hour JP Court Bail Bonds',
-    seoDescription: 'Arrested by New Castle County Police? Bail is often set at 24-hour JP Court 11 in New Castle, DE. Call (302) 600-1886 for bail bond help any time, day or night.',
-    keywords: 'New Castle County police arrest bail, JP Court 11 bail bonds, 24 hour court Delaware bail, Justice of the Peace Court 11 New Castle, 24 hour bail bonds New Castle DE, bail after arrest New Castle County',
-    eyebrow: 'New Castle County Police & 24-Hour JP Court',
-    h1: 'Bail Bonds After a New Castle County Police Arrest',
-    lead: 'An arrest by New Castle County Police can happen at any hour, and so can the bail hearing. Justice of the Peace Court 11 in New Castle is open 24 hours a day, 7 days a week. We are too. Call as soon as you know about the arrest.',
-    badges: [
-      { icon: 'fa-building-shield', text: 'NCCPD HQ: 3601 N DuPont Hwy' },
-      { icon: 'fa-gavel', text: 'JP Court 11: Open 24/7' },
-      { icon: 'fa-clock', text: 'We Answer 24/7' },
-    ],
-    urgentHeadline: 'Arrest happened tonight?',
-    urgentText: 'Bail can be set by JP Court 11 at any hour. Call now so we are ready the moment bail is set.',
-    aboutTitle: 'What Happens After a New Castle County Arrest',
-    about: [
-      'New Castle County Police Department headquarters is at 3601 N DuPont Highway in New Castle. After an arrest, the person is usually taken for processing, and then brought before a Justice of the Peace for an initial appearance where bail is set. This can happen in person or by video.',
-      'Justice of the Peace Court 11, at 2 Penns Way in New Castle, handles criminal matters for New Castle County and is open 24 hours a day, 7 days a week, including holidays. That is why bail can be set in the middle of the night, and why families often need a bail bond agent right away.',
-      'If the person cannot post bail at the court, they are usually transferred to a Department of Correction facility: men often to Howard R. Young Correctional Institution in Wilmington, and women to Baylor Women\'s Correctional Institution in New Castle.',
-    ],
-    facts: [
-      { label: 'NCC Police HQ', value: '3601 N DuPont Hwy, New Castle, DE 19720' },
-      { label: '24-hour court', value: 'Justice of the Peace Court 11, 2 Penns Way, Suite 100A, New Castle, DE 19720' },
-      { label: 'JP Court 11 hours', value: 'Open 24 hours, 7 days a week' },
-      { label: 'JP Court 11 phone', value: '(302) 323-4450' },
-      { label: 'Kent County', value: 'JP Court 7, 480 Bank Lane, Dover: 6 a.m. to midnight daily' },
-    ],
-    steps: [
-      { icon: 'fa-handcuffs', title: 'Arrest & Processing', text: 'The person is processed after arrest by New Castle County Police or another agency.' },
-      { icon: 'fa-gavel', title: 'Bail Set at JP Court', text: 'A Justice of the Peace sets bail, often at JP Court 11, which runs around the clock.' },
-      { icon: 'fa-phone-volume', title: 'Call Us Right Away', text: 'Call (302) 600-1886 with the name, charge, and bail amount. We can start before transfer to a facility.' },
-      { icon: 'fa-door-open', title: 'Post Bond & Release', text: 'If bail is posted, release is processed. If not, the person may be moved to HRYCI or Baylor.' },
-    ],
-    faqs: [
-      {
-        question: 'Which Justice of the Peace Court is open 24 hours in New Castle County?',
-        answer: 'Justice of the Peace Court 11, at 2 Penns Way, Suite 100A, New Castle, DE 19720, is open 24 hours a day, 7 days a week for criminal matters, according to Delaware Courts.',
-      },
-      {
-        question: 'Can I get a bail bond in the middle of the night in New Castle County?',
-        answer: 'Yes. A Way to Freedom Bail Bonds answers calls 24/7. Because JP Court 11 can set bail at any hour, you can call (302) 600-1886 as soon as you hear about the arrest.',
-      },
-      {
-        question: 'Where is New Castle County Police headquarters?',
-        answer: 'New Castle County Police Department headquarters is at 3601 N DuPont Highway, New Castle, DE 19720.',
-      },
-      {
-        question: 'Where do people go if they cannot post bail at JP Court?',
-        answer: 'People who cannot post bail are usually committed to a Delaware Department of Correction facility. In New Castle County that is often Howard R. Young Correctional Institution for men or Baylor Women\'s Correctional Institution for women.',
-      },
-      {
-        question: 'Is there a 24-hour JP Court in Kent County?',
-        answer: 'Justice of the Peace Court 7 in Dover is open 7 days a week from 6 a.m. to midnight, including weekends and holidays, according to Delaware Courts.',
-      },
-    ],
-    related: [
-      { path: '/howard-r-young-correctional-institution-bail-bonds', label: 'Howard R. Young (Gander Hill) bail bonds' },
-      { path: '/baylor-womens-correctional-institution-bail-bonds', label: 'Baylor Women\'s Correctional Institution bail bonds' },
-      { path: '/services/fast-release', label: 'Fast release bail bond processing' },
-      { path: '/new-castle-county-bail-bonds', label: 'New Castle County bail bonds' },
-    ],
-    areaServed: [
-      { '@type': 'AdministrativeArea', name: 'New Castle County, Delaware' },
-      { '@type': 'City', name: 'New Castle, Delaware' },
-    ],
-    place: {
-      '@type': 'Courthouse',
-      name: 'Justice of the Peace Court 11',
-      address: { '@type': 'PostalAddress', streetAddress: '2 Penns Way, Suite 100A', addressLocality: 'New Castle', addressRegion: 'DE', postalCode: '19720', addressCountry: 'US' },
-    },
-  },
-};
-
-const FACILITY_PAGE_PATHS = Object.keys(FACILITY_PAGES);
 
 const FACILITY_CARDS = [
   { path: '/howard-r-young-correctional-institution-bail-bonds', icon: 'fa-building-lock', title: 'Howard R. Young (Gander Hill)', text: 'Wilmington\'s main Level 5 facility, where most Delaware detainees awaiting bail are held.' },
@@ -5767,6 +5630,26 @@ const FacilityLinksSection = ({ navigate }) => {
   );
 };
 
+// Renders text with inline [label](/path) links as SPA links.
+const RichText = ({ text, navigate }) => {
+  const parts = [];
+  const re = /\[([^\]]+)\]\((\/[^)\s]*)\)/g;
+  let last = 0;
+  let m;
+  while ((m = re.exec(text)) !== null) {
+    if (m.index > last) parts.push(text.slice(last, m.index));
+    const to = m[2];
+    parts.push(
+      <a key={`${to}-${m.index}`} href={to} onClick={(e) => { e.preventDefault(); navigate(to); }}>{m[1]}</a>
+    );
+    last = re.lastIndex;
+  }
+  if (last < text.length) parts.push(text.slice(last));
+  return <>{parts}</>;
+};
+
+const stripLinks = (text) => text.replace(/\[([^\]]+)\]\((\/[^)\s]*)\)/g, '$1');
+
 const FacilityBailBondsPage = ({ path, navigate }) => {
   const page = FACILITY_PAGES[path];
 
@@ -5809,7 +5692,7 @@ const FacilityBailBondsPage = ({ path, navigate }) => {
         "mainEntity": page.faqs.map((f) => ({
           "@type": "Question",
           "name": f.question,
-          "acceptedAnswer": { "@type": "Answer", "text": f.answer },
+          "acceptedAnswer": { "@type": "Answer", "text": stripLinks(f.answer) },
         })),
       },
       buildBreadcrumb([
@@ -5826,6 +5709,54 @@ const FacilityBailBondsPage = ({ path, navigate }) => {
   };
 
   const whatsappText = encodeURIComponent(`Hi Simone, I need bail bond help. My loved one is at ${page.eyebrow}.`);
+
+  const renderSection = (s, i) => (
+    <section className={`${s.dark ? 'section-dark' : 'services-section'} section-padding facility-section`} key={s.title}>
+      <div className="container">
+        <div className="row justify-content-center">
+          <div className="col-lg-10">
+            <div className="section-ornament">✦ &nbsp; {s.ornament} &nbsp; ✦</div>
+            <h2 className="section-title facility-h2">{s.title}</h2>
+            <div className="section-gold-line" style={{ marginLeft: 0 }}></div>
+            {s.paragraphs && s.paragraphs.map((p) => (
+              <p className="facility-p" key={p.slice(0, 48)}><RichText text={p} navigate={navigate} /></p>
+            ))}
+            {s.items && (
+              <div className="row g-4 mt-1">
+                {s.items.map((it) => (
+                  <div className={`col-md-6 ${s.items.length === 3 ? 'col-lg-4' : ''}`} key={it.h3}>
+                    <div className="facility-item h-100">
+                      <h3>{it.h3}</h3>
+                      <p><RichText text={it.text} navigate={navigate} /></p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+            {s.list && (
+              <div className="facility-checklist">
+                {s.list.title && <h3>{s.list.title}</h3>}
+                <ul>
+                  {s.list.items.map((li) => (
+                    <li key={li}><i className="fas fa-check"></i><span>{li}</span></li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            {s.after && <p className="facility-p mt-3"><RichText text={s.after} navigate={navigate} /></p>}
+            {s.cta && (
+              <div className="facility-inline-cta">
+                <p>{s.cta}</p>
+                <a href={URGENT_PHONE_TEL} className="btn btn-primary-gold">
+                  <i className="fas fa-phone-alt me-2"></i>Call {URGENT_PHONE_DISPLAY}
+                </a>
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
 
   return (
     <div className="page-container simone-page facility-page">
@@ -5879,18 +5810,18 @@ const FacilityBailBondsPage = ({ path, navigate }) => {
         <div className="container">
           <div className="row g-4 align-items-start">
             <div className="col-lg-7">
-              <div className="local-seo-content">
-                <div className="section-ornament">✦ &nbsp; KNOW THE FACILITY &nbsp; ✦</div>
-                <h2 className="section-title">{page.aboutTitle}</h2>
+              <div className="facility-intro">
+                <div className="section-ornament">✦ &nbsp; {page.intro.ornament} &nbsp; ✦</div>
+                <h2 className="section-title facility-h2">{page.intro.title}</h2>
                 <div className="section-gold-line" style={{ marginLeft: 0 }}></div>
-                {page.about.map((para) => (
-                  <p key={para.slice(0, 40)}>{para}</p>
+                {page.intro.paragraphs.map((p) => (
+                  <p className="facility-p" key={p.slice(0, 48)}><RichText text={p} navigate={navigate} /></p>
                 ))}
               </div>
             </div>
             <div className="col-lg-5">
               <div className="facility-facts-card">
-                <h3><i className="fas fa-circle-info me-2"></i>Quick Facts</h3>
+                <h3><i className="fas fa-circle-info me-2"></i>{page.factsTitle}</h3>
                 <dl>
                   {page.facts.map((f) => (
                     <div className="facility-fact" key={f.label}>
@@ -5902,7 +5833,7 @@ const FacilityBailBondsPage = ({ path, navigate }) => {
                 <a href={URGENT_PHONE_TEL} className="btn btn-primary-gold w-100 mt-2">
                   <i className="fas fa-phone-alt me-2"></i>Talk to an Agent Now
                 </a>
-                <p className="facility-facts-note">Facility details are public information. Please confirm visiting rules and inmate status directly with the facility or the Delaware DOC.</p>
+                <p className="facility-facts-note">Facility details come from public Delaware DOC and Delaware Courts sources. Please confirm visiting rules and custody status directly with the facility or the DOC.</p>
               </div>
             </div>
           </div>
@@ -5913,7 +5844,7 @@ const FacilityBailBondsPage = ({ path, navigate }) => {
         <div className="container">
           <div className="text-center mb-4">
             <div className="section-ornament">✦ &nbsp; WHAT TO DO NOW &nbsp; ✦</div>
-            <h2 className="section-title">How to Get Your Loved One <span className="gold-text">Home</span></h2>
+            <h2 className="section-title">4 Steps to Get Your Loved One <span className="gold-text">Home</span></h2>
             <div className="section-gold-line"></div>
           </div>
           <div className="row g-4">
@@ -5936,6 +5867,8 @@ const FacilityBailBondsPage = ({ path, navigate }) => {
         </div>
       </section>
 
+      {page.sections.map(renderSection)}
+
       <section className="services-section section-padding">
         <div className="container">
           <div className="row g-4">
@@ -5945,7 +5878,7 @@ const FacilityBailBondsPage = ({ path, navigate }) => {
                 <li><a href="/blog/how-do-you-find-out-how-much-someones-bail-is" onClick={(e) => handleNav(e, '/blog/how-do-you-find-out-how-much-someones-bail-is')}>How to find out someone's bail amount in Delaware</a></li>
                 <li><a href="/blog/how-to-bond-someone-out-of-jail-delaware" onClick={(e) => handleNav(e, '/blog/how-to-bond-someone-out-of-jail-delaware')}>How to bond someone out of jail in Delaware</a></li>
                 <li><a href="/blog/how-much-does-a-bail-bond-cost-in-delaware" onClick={(e) => handleNav(e, '/blog/how-much-does-a-bail-bond-cost-in-delaware')}>How much does a bail bond cost in Delaware?</a></li>
-                <li><a href="/blog/secured-bail-vs-cash-only-bail-delaware" onClick={(e) => handleNav(e, '/blog/secured-bail-vs-cash-only-bail-delaware')}>Secured bail vs. cash-only bail in Delaware</a></li>
+                <li><a href="/blog/bail-bond-process-step-by-step" onClick={(e) => handleNav(e, '/blog/bail-bond-process-step-by-step')}>The bail bond process, step by step</a></li>
               </ul>
             </div>
             <div className="col-lg-6">
@@ -5972,7 +5905,7 @@ const FacilityBailBondsPage = ({ path, navigate }) => {
               {page.faqs.map((f) => (
                 <div className="faq-item mb-3" key={f.question}>
                   <h3>{f.question}</h3>
-                  <p>{f.answer}</p>
+                  <p><RichText text={f.answer} navigate={navigate} /></p>
                 </div>
               ))}
             </div>
@@ -6000,6 +5933,8 @@ const FacilityBailBondsPage = ({ path, navigate }) => {
     </div>
   );
 };
+
+
 
 
 // ============================================

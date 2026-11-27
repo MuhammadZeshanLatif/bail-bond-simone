@@ -3570,3 +3570,198 @@ a:hover {
   .facility-fact { flex-direction: column; gap: 0.15rem; }
   .facility-fact dd { text-align: left; }
 }
+
+/* Center button text inside full-width facility CTAs */
+.facility-facts-card .btn,
+.facility-hero-ctas .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+/* ============================================
+   SERVICES MEGA MENU
+   ============================================ */
+.mega-link, .mega-cta a { text-decoration: none; }
+.mega-col ul { list-style: none; margin: 0; padding: 0; }
+.mega-col-head {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: #D4AF37;
+  padding: 0 0.75rem 0.75rem;
+  margin-bottom: 0.4rem;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.18);
+}
+.mega-col-icon {
+  width: 30px; height: 30px;
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 8px;
+  background: rgba(212, 175, 55, 0.12);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  font-size: 0.8rem;
+}
+.mega-link {
+  display: block;
+  padding: 0.55rem 0.75rem;
+  border-radius: 8px;
+  border-left: 2px solid transparent;
+  transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+}
+.mega-link-title { display: block; color: #e8e8e8; font-size: 0.92rem; font-weight: 500; line-height: 1.3; }
+.mega-link-note { display: block; color: rgba(255, 255, 255, 0.45); font-size: 0.76rem; margin-top: 0.15rem; line-height: 1.3; }
+.mega-link:hover, .mega-link:focus-visible {
+  background: rgba(212, 175, 55, 0.08);
+  border-left-color: #D4AF37;
+  transform: translateX(3px);
+}
+.mega-link:hover .mega-link-title, .mega-link.is-current .mega-link-title { color: #D4AF37; }
+.mega-link.is-current { border-left-color: #D4AF37; background: rgba(212, 175, 55, 0.06); }
+
+.mega-cta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+  padding: 1.25rem;
+  border-radius: 12px;
+  background: linear-gradient(160deg, rgba(212, 175, 55, 0.18) 0%, rgba(212, 175, 55, 0.04) 100%);
+  border: 1px solid rgba(212, 175, 55, 0.35);
+}
+.mega-cta-kicker { font-size: 0.72rem; letter-spacing: 1.4px; text-transform: uppercase; color: #D4AF37; font-weight: 700; }
+.mega-cta-title { font-family: 'Playfair Display', Georgia, serif; font-size: 1.15rem; color: #fff; margin: 0 0 0.5rem; line-height: 1.3; }
+.mega-cta-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 100%;
+  padding: 0.65rem 1rem;
+  border-radius: 50px;
+  background: linear-gradient(135deg, #D4AF37 0%, #C5A028 100%);
+  color: #0d0d0d !important;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 4px 14px rgba(212, 175, 55, 0.3);
+}
+.mega-cta-btn:hover { filter: brightness(1.08); }
+.mega-cta-alt { color: rgba(255, 255, 255, 0.6); font-size: 0.8rem; align-self: center; }
+.mega-cta-alt:hover { color: #D4AF37; }
+.mega-cta-all { margin-top: auto; padding-top: 0.6rem; color: #D4AF37; font-size: 0.85rem; font-weight: 600; }
+.mega-cta-all:hover { color: #f0d060; }
+
+/* Desktop: full-width panel under the navbar, opens on hover */
+@media (min-width: 992px) {
+  .navbar-custom .container { position: relative; }
+  .navbar-custom .navbar-nav .mega-nav-item { position: static; }
+  .mega-menu {
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    top: 100%;
+    padding-top: 14px; /* hover bridge between link and panel */
+    z-index: 1100;
+    animation: megaIn 0.18s ease-out;
+  }
+  .mega-menu-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) 1.05fr;
+    gap: 1.25rem;
+    padding: 1.6rem 1.5rem;
+    background: rgba(13, 17, 23, 0.98);
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    border-top: 2px solid #D4AF37;
+    border-radius: 0 0 14px 14px;
+    box-shadow: 0 24px 50px rgba(0, 0, 0, 0.55);
+  }
+}
+@media (min-width: 992px) and (max-width: 1199px) {
+  .mega-menu-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mega-cta { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; align-items: center; }
+  .mega-cta-btn { width: auto; }
+  .mega-cta-title { margin: 0; }
+  .mega-cta-all { margin-top: 0; padding-top: 0; margin-left: auto; }
+}
+@keyframes megaIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Mobile: stacked inside the collapsed nav */
+@media (max-width: 991px) {
+  .mega-menu { width: 100%; margin: 0.5rem 0 0.75rem; }
+  .mega-menu-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(212, 175, 55, 0.25);
+    border-radius: 12px;
+    max-height: 65vh;
+    overflow-y: auto;
+  }
+  .mega-link-note { display: none; }
+  .mega-link { padding: 0.5rem 0.75rem; }
+  .mega-nav-item { width: 100%; text-align: center; }
+  .mega-menu-grid { text-align: left; }
+}
+
+/* Facility pages: long-form sections */
+.facility-h2 { text-align: left; }
+.facility-page .section-ornament { text-align: left; }
+.facility-page .text-center .section-ornament { text-align: center; }
+.facility-p {
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: var(--text-light-secondary, #c9c9c9);
+  margin-bottom: 1.1rem;
+}
+.facility-p a, .facility-item a, .facility-page .faq-item a { color: #D4AF37; text-decoration: underline; text-underline-offset: 3px; }
+.facility-p a:hover, .facility-item a:hover, .facility-page .faq-item a:hover { color: #f0d060; }
+.facility-item {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(212, 175, 55, 0.22);
+  border-left: 3px solid #D4AF37;
+  border-radius: 10px;
+  padding: 1.2rem 1.3rem;
+}
+.facility-item h3 { font-size: 1.15rem; color: #fff; margin-bottom: 0.5rem; }
+.facility-item p { margin: 0; color: var(--text-light-secondary, #c9c9c9); line-height: 1.65; }
+.facility-checklist {
+  margin-top: 1rem;
+  padding: 1.3rem 1.4rem;
+  border-radius: 12px;
+  background: rgba(212, 175, 55, 0.06);
+  border: 1px dashed rgba(212, 175, 55, 0.4);
+}
+.facility-checklist h3 { font-size: 1.1rem; color: #D4AF37; margin-bottom: 0.75rem; }
+.facility-checklist ul { list-style: none; padding: 0; margin: 0; }
+.facility-checklist li { display: flex; gap: 0.7rem; padding: 0.4rem 0; color: #e6e6e6; }
+.facility-checklist li i { color: #D4AF37; margin-top: 0.3rem; font-size: 0.85rem; }
+.facility-inline-cta {
+  margin-top: 1.6rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 1.1rem 1.4rem;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.16) 0%, rgba(212, 175, 55, 0.04) 100%);
+  border: 1px solid rgba(212, 175, 55, 0.4);
+}
+.facility-inline-cta p { margin: 0; font-weight: 600; color: #fff; }
+@media (max-width: 575px) {
+  .facility-inline-cta .btn { width: 100%; }
+}
+
+/* Small laptops (992-1199px): keep the header on one line without overflow */
+@media (min-width: 992px) and (max-width: 1199px) {
+  .navbar-custom .brand-logo-img { width: 220px; height: auto; }
+  .navbar-custom .nav-link-custom { padding-left: 0.5rem !important; padding-right: 0.5rem !important; font-size: 0.9rem; }
+  .navbar-custom .btn-call-header { padding: 0.5rem 0.9rem; font-size: 0.85rem; }
+  .navbar-custom .container { gap: 0.5rem; }
+}

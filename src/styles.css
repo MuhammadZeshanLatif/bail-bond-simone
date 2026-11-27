@@ -3375,3 +3375,198 @@ a:hover {
   .why-feature-grid { grid-template-columns: repeat(2, 1fr); }
   .hero-badge-item { font-size: 0.72rem; padding: 0.35rem 0.65rem; }
 }
+
+/* ============================================
+   URGENT TOP CALL BAR (302) 600-1886
+   ============================================ */
+.urgent-call-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+  padding: 0.45rem 1rem;
+  background: linear-gradient(90deg, #b8922a 0%, #D4AF37 50%, #b8922a 100%);
+  color: #0d0d0d;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 0.3px;
+  position: relative;
+  z-index: 2;
+}
+.urgent-call-bar:hover { color: #0d0d0d; filter: brightness(1.06); }
+.urgent-call-text { display: inline-flex; align-items: center; gap: 0.5rem; }
+.urgent-call-dot {
+  width: 9px; height: 9px; border-radius: 50%;
+  background: #b3121f;
+  box-shadow: 0 0 0 0 rgba(179, 18, 31, 0.7);
+  animation: urgentPulse 1.6s infinite;
+}
+.urgent-call-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: #0d0d0d;
+  color: #D4AF37;
+  padding: 0.3rem 0.95rem;
+  border-radius: 50px;
+  font-size: 0.88rem;
+  white-space: nowrap;
+  text-transform: uppercase;
+}
+.urgent-call-bar:hover .urgent-call-btn { color: #f0d060; }
+@keyframes urgentPulse {
+  0% { box-shadow: 0 0 0 0 rgba(179, 18, 31, 0.7); }
+  70% { box-shadow: 0 0 0 9px rgba(179, 18, 31, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(179, 18, 31, 0); }
+}
+@media (max-width: 575px) {
+  .urgent-call-bar { font-size: 0.8rem; padding: 0.4rem 0.6rem; gap: 0.5rem; }
+  .urgent-call-btn { font-size: 0.8rem; padding: 0.28rem 0.75rem; }
+}
+
+/* Services dropdown group label */
+.dropdown-group-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  color: var(--primary-gold);
+  padding: 0.6rem 1rem 0.25rem;
+  margin-top: 0.35rem;
+  border-top: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+/* Footer facility links + call button */
+.footer-facility-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.35rem 0.75rem;
+  margin: 0.75rem 0;
+  font-size: 0.88rem;
+}
+.footer-facility-links a { color: var(--text-light-secondary, #c9c9c9); text-decoration: none; }
+.footer-facility-links a:hover { color: #D4AF37; }
+.footer-facility-links span { color: rgba(212, 175, 55, 0.5); }
+.footer-call-btn {
+  display: inline-flex;
+  align-items: center;
+  margin: 0.5rem 0 1rem;
+  padding: 0.55rem 1.4rem;
+  border-radius: 50px;
+  background: linear-gradient(135deg, #D4AF37 0%, #C5A028 100%);
+  color: #0d0d0d;
+  font-weight: 700;
+  text-decoration: none;
+}
+.footer-call-btn:hover { color: #0d0d0d; filter: brightness(1.08); }
+
+/* ============================================
+   FACILITY (JAIL / PRISON / COURT) PAGES
+   ============================================ */
+.facility-hero-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+.facility-call-btn { font-size: 1.05rem; padding: 0.75rem 1.6rem; }
+
+.facility-urgent-strip {
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.16) 0%, rgba(212, 175, 55, 0.05) 100%);
+  border-top: 1px solid rgba(212, 175, 55, 0.35);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.35);
+  padding: 1.6rem 0;
+}
+.facility-urgent-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+.facility-urgent-copy { display: flex; align-items: flex-start; gap: 0.9rem; flex: 1 1 420px; }
+.facility-urgent-copy h2 { font-size: 1.45rem; margin: 0 0 0.25rem; }
+.facility-urgent-copy p { margin: 0; color: var(--text-light-secondary, #c9c9c9); }
+.facility-urgent-pulse {
+  flex: 0 0 auto;
+  width: 14px; height: 14px; margin-top: 0.55rem;
+  border-radius: 50%;
+  background: #D4AF37;
+  animation: facilityPulse 1.8s infinite;
+}
+@keyframes facilityPulse {
+  0% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.7); }
+  70% { box-shadow: 0 0 0 14px rgba(212, 175, 55, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0); }
+}
+.facility-urgent-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: linear-gradient(135deg, #D4AF37 0%, #C5A028 100%);
+  color: #0d0d0d;
+  font-weight: 800;
+  font-size: 1.15rem;
+  padding: 0.9rem 1.8rem;
+  border-radius: 50px;
+  text-decoration: none;
+  box-shadow: 0 6px 20px rgba(212, 175, 55, 0.35);
+  white-space: nowrap;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.facility-urgent-btn:hover { color: #0d0d0d; transform: translateY(-2px); box-shadow: 0 10px 26px rgba(212, 175, 55, 0.5); }
+
+.facility-facts-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  border-radius: 14px;
+  padding: 1.6rem;
+}
+.facility-facts-card h3 { font-size: 1.25rem; color: #D4AF37; margin-bottom: 1rem; }
+.facility-facts-card dl { margin: 0 0 1rem; }
+.facility-fact {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px dashed rgba(212, 175, 55, 0.2);
+}
+.facility-fact:last-child { border-bottom: none; }
+.facility-fact dt { font-weight: 600; color: var(--text-light-secondary, #c9c9c9); flex: 0 0 38%; }
+.facility-fact dd { margin: 0; text-align: right; }
+.facility-facts-note { font-size: 0.78rem; color: rgba(255, 255, 255, 0.5); margin: 0.85rem 0 0; }
+
+.facility-step-num {
+  display: inline-block;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  color: #D4AF37;
+  margin-bottom: 0.35rem;
+}
+
+.facility-link-list { list-style: none; padding: 0; margin: 1rem 0 0; }
+.facility-link-list li {
+  padding: 0.7rem 0;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+}
+.facility-link-list li::before { content: '\203A'; color: #D4AF37; margin-right: 0.6rem; font-weight: 700; }
+.facility-link-list a { color: inherit; text-decoration: none; }
+.facility-link-list a:hover { color: #D4AF37; }
+
+.facility-card-link {
+  display: inline-block;
+  margin-top: 0.5rem;
+  color: #D4AF37;
+  font-weight: 600;
+  text-decoration: none;
+}
+.facility-card-link:hover { color: #f0d060; }
+
+@media (max-width: 575px) {
+  .facility-urgent-btn { width: 100%; justify-content: center; }
+  .facility-hero-ctas .btn { width: 100%; }
+  .facility-fact { flex-direction: column; gap: 0.15rem; }
+  .facility-fact dd { text-align: left; }
+}

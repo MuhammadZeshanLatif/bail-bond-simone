@@ -541,6 +541,19 @@ const Footer = () => {
     <footer className="footer">
       <div className="container">
         <div className="footer-content">
+          <div className="footer-business-info">
+            <span className="footer-business-name">A Way to Freedom Bail Bonds</span>
+            <address className="footer-address">
+              <i className="fas fa-map-marker-alt me-2"></i>
+              715 N King St, Wilmington, DE 19801
+            </address>
+            <a href="tel:+13026001886" className="footer-phone">
+              <i className="fas fa-phone-alt me-2"></i>(302) 600-1886
+            </a>
+            <span className="footer-hours">
+              <i className="fas fa-clock me-2"></i>Open 24/7
+            </span>
+          </div>
           <div className="footer-service-area">
             <i className="fas fa-map-marker-alt me-2"></i>
             <span>Serving </span>
@@ -573,7 +586,7 @@ const Footer = () => {
             </a>
           </div>
           <div className="footer-bottom">
-            <p className="mb-0">© {new Date().getFullYear()} A Way to Freedom Bail Bonds. All rights reserved.</p>
+            <p className="mb-0">© {new Date().getFullYear()} A Way to Freedom Bail Bonds. All rights reserved. · 715 N King St, Wilmington, DE 19801 · (302) 600-1886</p>
           </div>
         </div>
       </div>
@@ -698,13 +711,13 @@ const SimoneHomePage = () => {
       {
         "@type": "LocalBusiness",
         "@id": `${SITE_URL}/#localbusiness`,
-        "name": "A Way to Freedom Bail Bond Service",
+        "name": "A Way to Freedom Bail Bonds",
         "description": "Licensed Delaware bail bond agency and local bail bondsman serving Wilmington, Newark, New Castle County and Kent County with 24/7 emergency help.",
         "url": `${SITE_URL}/`,
         "image": `${SITE_URL}/og-image.jpg`,
         "logo": `${SITE_URL}/brand/a-way-to-freedom-logo.png`,
         "parentOrganization": { "@id": `${SITE_URL}/#organization` },
-        "telephone": ["+1-702-447-8550", "+1-302-600-1886"],
+        "telephone": "+1-302-600-1886",
         "openingHours": "Mo-Su 00:00-23:59",
         "priceRange": "Filed and approved bail bond premium",
         "areaServed": [
@@ -712,22 +725,22 @@ const SimoneHomePage = () => {
           "New Castle County DE",
           "Kent County DE"
         ],
-        "address": [
-          {
-            "@type": "PostalAddress",
-            "streetAddress": "288 E Main St",
-            "addressLocality": "Newark",
-            "addressRegion": "DE",
-            "postalCode": "19711"
-          },
-          {
-            "@type": "PostalAddress",
-            "streetAddress": "715 N. King Street",
-            "addressLocality": "Wilmington",
-            "addressRegion": "DE",
-            "postalCode": "19801"
-          }
-        ],
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "715 N King St",
+          "addressLocality": "Wilmington",
+          "addressRegion": "DE",
+          "postalCode": "19801",
+          "addressCountry": "US"
+        },
+        "geo": { "@type": "GeoCoordinates", "latitude": 39.7458, "longitude": -75.55 },
+        "hasMap": "https://www.google.com/maps/search/?api=1&query=715+N+King+St+Wilmington+DE+19801",
+        "openingHoursSpecification": {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+          "opens": "00:00",
+          "closes": "23:59"
+        },
         "founder": {
           "@type": "Person",
           "name": "Simone Harris"
@@ -2848,7 +2861,7 @@ const ServiceDetailPage = ({ serviceKey, navigate }) => {
           "@type": "LocalBusiness",
           "@id": `${SITE_URL}/#localbusiness`,
           "name": "A Way to Freedom Bail Bonds",
-          "telephone": ["+1-702-447-8550", "+1-302-600-1886"],
+          "telephone": "+1-302-600-1886",
         },
       },
       {
@@ -4995,7 +5008,7 @@ const NewCastleCountyBailBondsPage = ({ navigate }) => {
           "@type": "LocalBusiness",
           "@id": `${SITE_URL}/#localbusiness`,
           "name": "A Way to Freedom Bail Bonds",
-          "telephone": ["+1-702-447-8550", "+1-302-600-1886"]
+          "telephone": "+1-302-600-1886"
         },
         "areaServed": [
           { "@type": "AdministrativeArea", "name": "New Castle County, Delaware" },
@@ -5379,7 +5392,7 @@ const NewarkBailBondsPage = ({ navigate }) => {
           "@type": "LocalBusiness",
           "@id": `${SITE_URL}/#localbusiness`,
           "name": "A Way to Freedom Bail Bonds",
-          "telephone": ["+1-702-447-8550", "+1-302-600-1886"]
+          "telephone": "+1-302-600-1886"
         },
         "areaServed": [
           { "@type": "City", "name": "Newark, Delaware" },
@@ -5676,7 +5689,7 @@ const FacilityBailBondsPage = ({ path, navigate }) => {
           "@type": "LocalBusiness",
           "@id": `${SITE_URL}/#localbusiness`,
           "name": "A Way to Freedom Bail Bonds",
-          "telephone": ["+1-302-600-1886", "+1-702-447-8550"],
+          "telephone": "+1-302-600-1886",
         },
         "areaServed": page.areaServed,
         "hoursAvailable": {
@@ -5976,7 +5989,7 @@ const ServiceAreasPage = ({ navigate }) => {
         "@id": `${SITE_URL}/#localbusiness`,
         "name": "A Way to Freedom Bail Bonds",
         "url": `${SITE_URL}/`,
-        "telephone": ["+1-702-447-8550", "+1-302-600-1886"],
+        "telephone": "+1-302-600-1886",
         "areaServed": [
           ...newCastleCities.map((c) => ({ "@type": "City", "name": `${c.name}, DE` })),
           ...kentCities.map((c) => ({ "@type": "City", "name": `${c.name}, DE` })),
@@ -6162,7 +6175,7 @@ const WilmingtonBailBondsPage = ({ navigate }) => {
           "@type": "LocalBusiness",
           "@id": `${SITE_URL}/#localbusiness`,
           "name": "A Way to Freedom Bail Bonds",
-          "telephone": ["+1-702-447-8550", "+1-302-600-1886"]
+          "telephone": "+1-302-600-1886"
         },
         "areaServed": [
           { "@type": "City", "name": "Wilmington, Delaware" },
